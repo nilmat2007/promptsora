@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sora 2 Prompt Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ADDED: The "Live Translator" (Babel) that allows browser to understand TSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-bg': '#0a090e',
+              'brand-surface': '#1c1b22',
+              'brand-primary': '#8a4fff',
+              'brand-secondary': '#3c3a47',
+              'brand-accent': '#00f5d4',
+              'brand-text-light': '#f0f0f0',
+              'brand-text-dark': '#a0a0a0',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0 },
+                '100%': { opacity: 1 },
+              },
+            },
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.1"
+  }
+}
+</script>
+</head>
+  <body class="bg-brand-bg text-brand-text-light font-sans">
+    <div id="root"></div>
+    <!-- CHANGED: script type to "text/babel" and added data-type="module" to tell the translator to process this file -->
+    <script type="text/babel" data-type="module" src="./index.tsx"></script>
+  </body>
+</html>
